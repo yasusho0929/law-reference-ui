@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Law Reference UI</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <div class="header-brand">
+        <h1>法見る君</h1>
+        <div class="selected-group-indicator" id="selected-group-indicator">Selected Group: None</div>
+      </div>
+      <div class="toolbar">
+        <button id="btn-new-group" class="toolbar-btn">グループ新規作成</button>
+        <button id="btn-save-group" class="toolbar-btn">名前を付けて保存</button>
+        <button id="btn-overwrite-save" class="toolbar-btn">上書き保存</button>
+        <button id="btn-open-group" class="toolbar-btn">グループを開く</button>
+        <input type="file" id="open-group-input" accept=".json" style="display:none">
+        <button id="btn-create-links" class="toolbar-btn">リンク作成</button>
+        <button id="btn-create-reverse-links" class="toolbar-btn">逆リンク一括作成</button>
+        <button id="btn-manage-link" class="toolbar-btn">リンク管理</button>
+        <button id="btn-help" class="toolbar-btn">使い方</button>
+      </div>
+    </header>
+    <section class="group-panel" id="group-panel">
+      <div class="group-panel-content" id="group-panel-content">
+        <div class="group-panel-empty">グループが選択されていません。「グループ新規作成」または「グループを開く」から始めてください。</div>
+      </div>
+    </section>
+    <main class="main-layout">
+      <div class="pane-container">
+        <div class="pane" id="pane-0">
+          <div class="pane-header"><button class="pane-menu hidden" title="条文目次">≡</button><span class="pane-title"></span><button class="pane-close hidden">X</button><div class="pane-article-list hidden"></div></div>
+          <div class="pane-content"><div class="pane-empty">Drop XML or select from toolbar</div></div>
+        </div>
+        <div class="pane" id="pane-1">
+          <div class="pane-header"><button class="pane-menu hidden" title="条文目次">≡</button><span class="pane-title"></span><button class="pane-close hidden">X</button><div class="pane-article-list hidden"></div></div>
+          <div class="pane-content"><div class="pane-empty">Drop XML or select from toolbar</div></div>
+        </div>
+        <div class="pane" id="pane-2">
+          <div class="pane-header"><button class="pane-menu hidden" title="条文目次">≡</button><span class="pane-title"></span><button class="pane-close hidden">X</button><div class="pane-article-list hidden"></div></div>
+          <div class="pane-content"><div class="pane-empty">Drop XML or select from toolbar</div></div>
+        </div>
+        <div class="pane" id="pane-3">
+          <div class="pane-header"><button class="pane-menu hidden" title="条文目次">≡</button><span class="pane-title"></span><button class="pane-close hidden">X</button><div class="pane-article-list hidden"></div></div>
+          <div class="pane-content"><div class="pane-empty">Drop XML or select from toolbar</div></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="deco-dialog" class="app-dialog">
+    <h3>Edit Link</h3>
+    <form method="dialog" id="deco-form">
+      <label>Source Law:
+        <select id="deco-source-law"></select>
+      </label>
+      <label>Article:
+        <input type="text" id="deco-source-article" placeholder="14">
+      </label>
+      <label>Paragraph:
+        <input type="text" id="deco-source-paragraph" placeholder="1">
+      </label>
+      <label>Word:
+        <input type="text" id="deco-word" placeholder="target word">
+      </label>
+      <label>Target Law:
+        <select id="deco-target-law"></select>
+      </label>
+      <label>Target Article:
+        <input type="text" id="deco-target-article" placeholder="6">
+      </label>
+      <label>Target Paragraph:
+        <input type="text" id="deco-target-paragraph" placeholder="1 (optional)">
+      </label>
+      <div class="dialog-actions">
+        <button type="button" id="deco-cancel">Cancel</button>
+        <button type="submit" id="deco-submit">Register</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="help-dialog" class="app-dialog help-dialog">
+    <h3>使い方</h3>
+    <div class="help-content">
+      <section>
+        <h4>0. 法令XMLのダウンロード（初回のみ）</h4>
+        <p>まず、e-GOV 法令検索から法律・施行令・施行規則の XML をダウンロードしましょう。</p>
+        <p><b>法令検索サイト:</b> <code>https://laws.e-gov.go.jp/</code></p>
+        <p><b>例（薬機法の場合）:</b></p>
+        <ul>
+          <li>法律: <code>https://laws.e-gov.go.jp/law/335AC0000000145</code></li>
+          <li>施行令: <code>https://laws.e-gov.go.jp/law/336CO0000000011</code></li>
+          <li>施行規則: <code>https://laws.e-gov.go.jp/law/336M50000100001</code></li>
+        </ul>
+        <p><b>手順:</b></p>
+        <ol>
+          <li>上記のような法令ページをブラウザで開く</li>
+          <li>ページ右下にある「<b>ダウンロード</b>」ボタンをクリック</li>
+          <li>「<b>XML</b>」を選択してダウンロード</li>
+          <li>法律・施行令・施行規則それぞれについて繰り返す</li>
+        </ol>
+      </section>
+      <section>
+        <h4>1. グループの作成・読み込み</h4>
+        <ul>
+          <li><b>グループ新規作成</b>: 空のグループを作り、法律・施行令・施行規則・通知を登録します。</li>
+          <li><b>グループを開く</b>: 保存済みのグループJSONファイルを読み込みます。</li>
+        </ul>
+      </section>
+      <section>
+        <h4>2. 法令XMLの登録・表示</h4>
+        <ul>
+          <li>グループパネル内の各スロットにある「参照」ボタンから、e-Gov等で入手したXMLファイルを登録します。</li>
+          <li>「表示」ボタンでペインに表示されます。通知（Notice）スロットは <code>.xml</code> に加え <code>.html / .htm</code> もアップロード可能です。</li>
+          <li>各ペインの <b>≡</b> アイコンで条文目次を表示し、クリックでその条へジャンプします。</li>
+        </ul>
+      </section>
+      <section>
+        <h4>3. リンクの生成・管理</h4>
+        <ul>
+          <li><b>リンク作成</b>: グループに登録された法律・施行令・施行規則を横断スキャンし、<code>法第X条</code>、<code>令第X条</code>、<code>別表第一</code>などを自動でリンク化します。</li>
+          <li>右端のペインは <b>リンク管理</b>専用で、作成済みリンクの一覧を常時表示します。</li>
+          <li><b>Add Link</b>ボタンでワード単位の手動リンクを追加できます（条番号は省略可、HTML通知なら不要）。</li>
+          <li>別表リンクは紫、グループ内リンクは黄、内部参照は青、外部参照は緑で色分けされます。</li>
+        </ul>
+      </section>
+      <section>
+        <h4>4. 保存</h4>
+        <ul>
+          <li><b>名前を付けて保存</b>: 新しいJSONファイルとして保存します。</li>
+          <li><b>上書き保存</b>: 開いているJSONファイルに直接上書きします（対応ブラウザのみ）。</li>
+          <li>保存対象はグループ構成 + リンク情報。XML本文は保存されないので、再度開くときはXMLを登録し直します。</li>
+        </ul>
+      </section>
+      <section>
+        <h4>5. リンクのクリック挙動</h4>
+        <ul>
+          <li>同一法令内の<code>第X条</code>は別ペインで開きます。</li>
+          <li>グループ内の他法令（令↔法など）はそれぞれ登録済みXMLの該当条へジャンプします。</li>
+          <li>別表リンクは新しいペインで該当別表を表示します。</li>
+        </ul>
+      </section>
+    </div>
+    <div class="dialog-actions">
+      <button type="button" id="help-close">閉じる</button>
+    </div>
+  </dialog>
+
+  <script src="js/app.bundle.js"></script>
+</body>
+</html>

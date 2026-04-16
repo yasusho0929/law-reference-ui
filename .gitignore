@@ -1,0 +1,29 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ユーザの作業用データフォルダ（公開しない）
+data/laws/
+
+# ユーザが作成したグループJSON（samples/ 以下は除く）
+/*.group.json
+
+# ローカル作業ファイル
+作成者メモ/
+_deploy/
+tmp/
+*.log
